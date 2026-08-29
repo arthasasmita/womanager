@@ -1,0 +1,6 @@
+{
+  "name": "Work Order Design Manager",
+  "description": "Aplikasi manajemen work order desain dengan timeline Gantt, visualisasi workload tim desainer, pemetaan dependensi/blocker, sinkronisasi Google Sheets, dan alur approval.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

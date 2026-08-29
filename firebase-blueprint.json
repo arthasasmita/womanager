@@ -1,0 +1,136 @@
+{
+  "entities": {
+    "WorkOrder": {
+      "title": "WorkOrder",
+      "description": "Creative agency work orders for designers and marketing",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "clientName": { "type": "string" },
+        "marketingName": { "type": "string" },
+        "designerName": { "type": "string" },
+        "projectName": { "type": "string" },
+        "category": { "type": "string" },
+        "briefDetails": { "type": "string" },
+        "status": { "type": "string" },
+        "priority": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "targetDeadline": { "type": "string" }
+      },
+      "required": ["id", "clientName", "projectName", "status"]
+    },
+    "ContentPlan": {
+      "title": "ContentPlan",
+      "description": "Scheduled social media and editorial content plans",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "clientName": { "type": "string" },
+        "titleTopic": { "type": "string" },
+        "platform": { "type": "string" },
+        "pillar": { "type": "string" },
+        "format": { "type": "string" },
+        "status": { "type": "string" },
+        "publishDate": { "type": "string" }
+      },
+      "required": ["id", "clientName", "titleTopic", "platform", "publishDate"]
+    },
+    "Client": {
+      "title": "Client",
+      "description": "Client profile records",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "company": { "type": "string" },
+        "status": { "type": "string" }
+      },
+      "required": ["id", "name"]
+    },
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "System user account records",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "username": { "type": "string" },
+        "name": { "type": "string" },
+        "role": { "type": "string" }
+      },
+      "required": ["id", "username", "name", "role"]
+    },
+    "DailyTask": {
+      "title": "DailyTask",
+      "description": "Daily role checklist and procedural tasks",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "role": { "type": "string" },
+        "date": { "type": "string" }
+      },
+      "required": ["id", "role", "date"]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "Realtime in-app alerts and notifications",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "isRead": { "type": "boolean" }
+      },
+      "required": ["id", "title", "message", "timestamp"]
+    },
+    "InsightReport": {
+      "title": "InsightReport",
+      "description": "Performance insights reports for Shopee Video, TikTok, and Instagram Stories",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "platformType": { "type": "string" },
+        "clientName": { "type": "string" },
+        "titleTopic": { "type": "string" },
+        "categoryOrFormat": { "type": "string" },
+        "publishedDate": { "type": "string" },
+        "status": { "type": "string" }
+      },
+      "required": ["id", "platformType", "clientName", "titleTopic", "status"]
+    }
+  },
+  "firestore": {
+    "/workOrders/{workOrderId}": {
+      "schema": "WorkOrder",
+      "description": "All agency work orders"
+    },
+    "/contentPlans/{contentPlanId}": {
+      "schema": "ContentPlan",
+      "description": "All content plans"
+    },
+    "/clients/{clientId}": {
+      "schema": "Client",
+      "description": "All clients data"
+    },
+    "/users/{userId}": {
+      "schema": "UserAccount",
+      "description": "All user accounts"
+    },
+    "/dailyTasks/{taskId}": {
+      "schema": "DailyTask",
+      "description": "Daily task records"
+    },
+    "/notifications/{notificationId}": {
+      "schema": "AppNotification",
+      "description": "Notifications collection"
+    },
+    "/insightReports/{reportId}": {
+      "schema": "InsightReport",
+      "description": "All performance insight reports for Shopee Video, TikTok, and Instagram Stories"
+    },
+    "/systemConfig/{configId}": {
+      "schema": "object",
+      "description": "System configuration documents"
+    }
+  }
+}

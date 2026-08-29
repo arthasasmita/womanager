@@ -1,0 +1,49 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Work Orders
+    match /workOrders/{workOrderId} {
+      allow read, write: if true;
+    }
+
+    // Content Plans
+    match /contentPlans/{contentPlanId} {
+      allow read, write: if true;
+    }
+
+    // Clients
+    match /clients/{clientId} {
+      allow read, write: if true;
+    }
+
+    // Users
+    match /users/{userId} {
+      allow read, write: if true;
+    }
+
+    // Daily Tasks
+    match /dailyTasks/{taskId} {
+      allow read, write: if true;
+    }
+
+    // Notifications
+    match /notifications/{notificationId} {
+      allow read, write: if true;
+    }
+
+    // Insight Reports (Shopee Video, TikTok, Instagram Story)
+    match /insightReports/{reportId} {
+      allow read, write: if true;
+    }
+
+    // System Config
+    match /systemConfig/{configId} {
+      allow read, write: if true;
+    }
+
+    // Default fallback
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}
